@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy New Year Devu</title>
+<link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="theme-color" content="#052a35">
+<meta name="claude:search" content="A personal New Year 2027 greeting for Devu. Tap to open it, then watch animated fireworks with sound over a city skyline and a live countdown to midnight. Tap the sky for more fireworks. Deep teal night sky with a coral horizon. Also: New Year card, wish page, countdown.">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#fff;--deep:#04222a;--pink:#ff5d8f;--lemon:#ffe27a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:var(--deep);color:var(--ink);font:17px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,.big{font-family:"Lilita One","Arial Black",sans-serif;font-weight:400;line-height:1.02}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.sky{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(#052a35 0%,#0b5560 48%,#c96f62 82%,#ffb183 100%)}
+.sky canvas,.sky svg{position:absolute;left:0;width:100%}
+.sky canvas{inset:0;height:100%;cursor:pointer}
+.sky svg{bottom:0;height:34%;pointer-events:none}
+.msg{position:relative;pointer-events:none;text-align:center;padding:clamp(36px,8vh,90px) 20px 0;margin:0 auto;max-width:760px;text-shadow:0 2px 14px #04222acc}
+h1{font-size:clamp(34px,7vw,52px);margin:0;overflow-wrap:anywhere}
+.year{font-size:clamp(110px,27vw,230px);color:var(--lemon);line-height:.95;margin:8px 0}
+#wish{font-size:clamp(17px,2.6vw,21px);font-weight:600;margin:0 auto;max-width:34em;min-height:3em}
+.count{position:relative;pointer-events:none;margin:auto auto 26px;padding-top:24px;text-align:center}
+.count p{margin:0 0 4px;font-weight:700}
+#clock{display:flex;justify-content:center;gap:clamp(14px,4vw,34px)}
+#clock b{display:block;font:400 clamp(34px,7vw,54px)/1 "Lilita One","Arial Black",sans-serif;font-variant-numeric:tabular-nums}
+#clock span{font-size:14px;font-weight:600}
+</style>
+<main>
+<section class="sky">
+<canvas id="fx" aria-hidden="true"></canvas>
+<svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path fill="#0d4a55" d="M0 220V130h60v-30h50v50h40V70h55v60h45V95l30-25 30 25v55h50V60h44v70h50V88h60v50h40V40l14-30 14 30v90h50V84h56v44h44V66h60v70h46V100q34-46 68 0v44h44V76h50v60h50V104H1200V300H0z"/>
+<path fill="#04222a" d="M0 300V170h46v-28h58v40h40v-62h62v56h38v-30h66v44h40v-74l26-22 26 22v60h50v-24h62v34h44v-50h52v44h46v-70h58v58h48v-26q38-44 76 0v36h46v-58h56v50h44v-34h66v44H1200V300z"/>
+<g id="win" fill="#ffe27a"></g>
+</svg>
+<div class="msg">
+<h1>Happy New Year, <span id="nm" aria-label="Devu"><i>D</i><i>e</i><i>v</i><i>u</i></span></h1>
+<div class="year big">2027</div>
+<p id="wish">May 2027 bring you good health, big smiles and every little thing you have been hoping for.</p>
+</div>
+<div class="count"><p id="lab">Midnight arrives in</p><div id="clock"></div></div>
+</section>
+<style>
+.make{padding:26px 20px 36px;background:var(--deep);text-align:center}
+.act{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+button{font:700 16px "Nunito Sans",system-ui,sans-serif;min-height:48px;border-radius:12px;cursor:pointer;border:2px solid #4f8c96;background:transparent;color:#fff;padding:0 20px}
+.hot{background:var(--pink);border-color:var(--pink);color:#2b0211}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+#note{margin:14px auto 0;max-width:34em}#note:empty{display:none}
+#nm i{display:inline-block;font-style:normal;color:var(--pink)}
+.go #nm i{animation:drop .8s cubic-bezier(.2,1.6,.4,1) both}
+#nm i:nth-child(2){animation-delay:.12s!important}#nm i:nth-child(3){animation-delay:.24s!important}#nm i:nth-child(4){animation-delay:.36s!important}
+.go .year{animation:pop 1s .3s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes drop{from{transform:translateY(-120px) rotate(-25deg);opacity:0}}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+#gate{position:fixed;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;gap:22px;padding:20px;text-align:center;background:#052a35;transition:opacity .6s}
+#gate.off{opacity:0;pointer-events:none}
+#gate p{font:400 clamp(30px,7vw,46px)/1.1 "Lilita One","Arial Black",sans-serif;margin:0}
+#gate svg{width:min(52vw,220px);animation:sway 2.4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+</style>
+<section class="make" aria-label="Controls"><div class="act">
+<button id="bell" class="hot" hidden>Save midnight wish</button>
+<button id="boom">Launch fireworks</button><button id="snd" aria-pressed="true">Sound on</button></div>
+<p id="note" role="status"></p></section>
+<div id="gate"><svg viewBox="0 0 200 190" aria-hidden="true"><path fill="#ff5d8f" d="M22 82h156v96a8 8 0 0 1-8 8H30a8 8 0 0 1-8-8z"/><path fill="#d63d70" d="M128 82h50v96a8 8 0 0 1-8 8h-42z"/><rect x="12" y="56" width="176" height="34" rx="6" fill="#ff7ba4"/><path fill="#d63d70" d="M22 90h156v7H22z"/><path fill="#ffe27a" d="M86 56h28v130H86z"/><path fill="none" stroke="#ffe27a" stroke-width="11" stroke-linejoin="round" d="M100 56C40 58 40 8 68 10c20 2 28 26 32 46 4-20 12-44 32-46 28-2 28 48-32 46z"/></svg>
+<p>Devu, this is for you</p><button id="open" class="hot">Tap to open</button></div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const AC=window.AudioContext||window.webkitAudioContext;let A=null,out,on=true;
+const unlock=()=>{if(!A&&AC){A=new AC();out=A.createDynamicsCompressor();out.connect(A.destination)}if(A&&A.state!=='running')A.resume()};
+const ok=()=>A&&on&&A.state==='running'&&!document.hidden;
+const env=(v,d,t)=>{const e=A.createGain();e.gain.setValueAtTime(.0001,t);e.gain.exponentialRampToValueAtTime(v,t+.012);e.gain.exponentialRampToValueAtTime(.0001,t+d);e.connect(out);return e};
+const tone=(f,f2,d,v,type,t)=>{const o=A.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);o.connect(env(v,d,t));o.start(t);o.stop(t+d)};
+let nb;const noise=(hz,d,v,type,t)=>{if(!nb){nb=A.createBuffer(1,A.sampleRate,A.sampleRate);const x=nb.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1}
+const n=A.createBufferSource(),q=A.createBiquadFilter();n.buffer=nb;q.type=type;q.frequency.value=hz;n.connect(q);q.connect(env(v,d,t));n.start(t,Math.random()*.2,d)};
+const whistle=()=>{if(ok())tone(500,1700,.6,.035,'sine',A.currentTime)};
+const bang=()=>{if(!ok())return;const t=A.currentTime;tone(110,35,.6,.5,'sine',t);noise(700,.7,.4,'lowpass',t);for(let i=0;i<9;i++)noise(4500,.05,.1,'highpass',t+.3+Math.random()*.7)};
+// Auld Lang Syne (traditional), played on bells
+const song=()=>{if(!ok())return;let t=A.currentTime+.3;[[262,1],[349,1.5],[349,.5],[349,1],[440,1],[392,1.5],[349,.5],[392,1],[440,1],[349,1.5],[349,.5],[440,1],[523,1],[587,3]].forEach(([f,b])=>{const d=b*.46;tone(f*2,f*2,d+1,.16,'sine',t);tone(f*4,f*4,d+.4,.05,'sine',t);t+=d})};
+$('snd').onclick=()=>{on=!on;unlock();$('snd').textContent=on?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',on);if(A)out[on?'connect':'disconnect'](A.destination)};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&A)A.resume()});
+
+let w='';for(let i=0;i<110;i++){const x=(i*97)%1190,y=205+(i*53)%85;if(x<415||x>775)w+=`<rect x="${x}" y="${y}" width="5" height="8" opacity="${.35+(i%5)*.15}"/>`}
+$('win').innerHTML=w;
+
+const c=$('fx'),g=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)');
+const C=['#ff5d8f','#ffe27a','#7ff0e0','#ffffff','#ff9d5c'];
+let P=[],R=[],cw=0,ch=0,next=0;
+const burst=(x,y,k)=>{bang();const a=C[Math.random()*5|0],b=C[Math.random()*5|0],n=90,s=Math.min(cw,ch)/130*(k||1);
+for(let i=0;i<n;i++){const t=i/n*6.283*3,v=s*(i%3+1.4)/3.2*(.9+Math.random()*.2);P.push({x,y,vx:Math.cos(t)*v,vy:Math.sin(t)*v,l:1,c:i%3?a:b})}};
+const rocket=(x,y)=>{whistle();R.push({x,y:ch*.8,ty:y,c:C[Math.random()*5|0]})};
+const place=()=>[cw*(Math.random()<.5?.06+Math.random()*.24:.7+Math.random()*.24),ch*(.1+Math.random()*.36)];
+const paint=()=>{g.clearRect(0,0,cw,ch);g.lineWidth=2;[[.15,.2],[.86,.16],[.8,.45],[.12,.5]].forEach(([x,y],j)=>{g.strokeStyle=C[j];
+for(let i=0;i<28;i++){const a=i/28*6.283,r=Math.min(cw,ch)*.13;g.beginPath();g.moveTo(x*cw+Math.cos(a)*r*.35,y*ch+Math.sin(a)*r*.35);g.lineTo(x*cw+Math.cos(a)*r,y*ch+Math.sin(a)*r);g.stroke()}})};
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);cw=c.clientWidth;ch=c.clientHeight;c.width=cw*d;c.height=ch*d;g.setTransform(d,0,0,d,0,0);if(still.matches)paint()};
+const ro=new ResizeObserver(size);ro.observe(c);size();
+let last=0;
+const tick=t=>{requestAnimationFrame(tick);if(still.matches)return;
+const f=Math.min((t-last)/16.7,3);last=t;
+g.globalCompositeOperation='destination-out';g.globalAlpha=1;g.fillStyle=`rgba(0,0,0,${1-Math.pow(.88,f)})`;g.fillRect(0,0,cw,ch);
+g.globalCompositeOperation='source-over';
+if(t>next&&P.length<700){rocket(...place());next=t+700+Math.random()*800}
+R=R.filter(r=>{r.y-=ch*.014*f;g.fillStyle=r.c;g.fillRect(r.x-1.5,r.y,3,9);if(r.y<=r.ty){burst(r.x,r.y);return false}return true});
+const dr=Math.pow(.972,f);
+P=P.filter(p=>{p.vx*=dr;p.vy=p.vy*dr+.025*f;p.x+=p.vx*f;p.y+=p.vy*f;p.l-=.012*f;if(p.l<=0)return false;
+g.globalAlpha=p.l;g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,2,0,6.283);g.fill();return true});g.globalAlpha=1};
+if(!still.matches){burst(cw*.15,ch*.22);burst(cw*.86,ch*.18)}
+requestAnimationFrame(tick);
+c.onclick=e=>{unlock();const b=c.getBoundingClientRect();rocket(e.clientX-b.left,Math.min(e.clientY-b.top,ch*.7))};
+const show5=()=>{if(!still.matches)for(let i=0;i<6;i++)setTimeout(()=>rocket(...place()),i*180)};
+$('boom').onclick=()=>{unlock();scrollTo({top:0,behavior:still.matches?'auto':'smooth'});show5()};
+
+const end=Date.parse('2027-01-01T00:00:00+05:30');let was=null;
+const clock=()=>{const s=Math.ceil((end-Date.now())/1000);
+if(s<=0){if(was!==0){$('lab').textContent='The new year has begun';$('clock').innerHTML='<b>Welcome, 2027</b>';$('bell').hidden=true;if(was){show5();song()}was=0}return}
+was=s;const v=[[s/86400|0,'days'],[(s/3600|0)%24,'hours'],[(s/60|0)%60,'minutes'],[s%60,'seconds']];
+$('clock').innerHTML=v.filter((x,i)=>i||x[0]).map(x=>`<div><b>${String(x[0]).padStart(2,'0')}</b><span>${x[1]}</span></div>`).join('')};
+
+$('open').onclick=()=>{unlock();$('gate').classList.add('off');setTimeout(()=>$('gate').hidden=true,650);document.body.classList.add('go');
+if(A)A.resume().then(song);show5()};
+
+// Midnight alert: an event in the phone's own calendar, so no server or account is needed
+const own=window.top===window&&location.protocol==='https:'||location.hostname==='localhost';
+if(own&&Date.now()<end)$('bell').hidden=false;
+$('bell').onclick=()=>{
+if(/Android/.test(navigator.userAgent)){
+$('note').textContent='In the calendar, set the notification to "At time of event", then tap Save.';
+location.href='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:'Happy New Year, Devu!',dates:'20261231T183000Z/20261231T184500Z',details:'2027 is here. Open your wish: '+location.origin});
+}else{$('note').textContent='Add the event to the calendar. It will alert at midnight.';location.href='/api/wish'}};
+clock();setInterval(clock,500);
+}
+</script>
+</body></html>
